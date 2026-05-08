@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Only Yes Works</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#fff1f6,#ffd1dc,#ff7a9e);color:#5b1027;overflow:hidden}
+    .card{width:min(92vw,430px);padding:34px 24px;text-align:center;background:#fff9;border:1px solid #fff8;border-radius:24px;box-shadow:0 20px 60px #b3134550;backdrop-filter:blur(10px)}
+    h1{margin:0 0 12px;font-size:clamp(30px,8vw,46px)} p{min-height:52px;margin:0 0 28px;font-size:clamp(20px,5vw,26px);font-weight:700}
+    .buttons{position:relative;height:86px;display:flex;justify-content:center;gap:16px}
+    button{border:0;border-radius:999px;padding:15px 24px;font-size:18px;font-weight:800;cursor:pointer;transition:.25s ease;box-shadow:0 10px 24px #c2185b35}
+    #yes{background:#ff2f72;color:white} #yes:hover{transform:scale(1.08)}
+    #no{position:absolute;left:55%;background:white;color:#e91e63}
+    .msg{height:26px;font-weight:700;color:#c2185b}.done p{color:#d6004f}.done #no{display:none}.done #yes{transform:scale(1.12);background:#e6004c}
+    .heart{position:fixed;bottom:-30px;font-size:26px;animation:float 3s linear forwards;pointer-events:none}
+    @keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+    @media(max-width:420px){.card{padding:30px 18px}.buttons{height:120px;gap:10px}button{padding:14px 18px}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Hey cutie ❤️</h1>
+    <p id="q">Will you go out with me?</p>
+    <div class="buttons">
+      <button id="yes">YES ❤️</button>
+      <button id="no">NO 😅</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </main>
+
+  <script>
+    const qs=["Will you go out with me?","Do you love me?","Can I get a kiss?","Am I your favorite person?","One tiny date, please?"];
+    const jokes=["Wrong answer 😂","Try again","Only YES works here ❤️","Nope. Button rejected that.","So close... pick YES 😘"];
+    const q=document.getElementById("q"), yes=document.getElementById("yes"), no=document.getElementById("no"), msg=document.getElementById("msg"), card=document.querySelector(".card");
+    let n=0, scale=1;
+    function dodge(){
+      n++; scale=Math.max(.55,scale-.07);
+      q.textContent=qs[n%qs.length]; msg.textContent=jokes[n%jokes.length];
+      no.style.left=Math.random()*70+"%"; no.style.top=Math.random()*62+"px"; no.style.transform=`scale(${scale}) rotate(${Math.random()*24-12}deg)`;
+    }
+    function hearts(){
+      for(let i=0;i<36;i++){
+        const h=document.createElement("span");
+        h.className="heart"; h.textContent=["❤️","💕","💖","💘"][i%4];
+        h.style.left=Math.random()*100+"vw"; h.style.animationDelay=Math.random()*1.2+"s"; h.style.fontSize=18+Math.random()*28+"px";
+        document.body.appendChild(h); setTimeout(()=>h.remove(),4200);
+      }
+    }
+    no.onmouseenter=no.onclick=dodge;
+    yes.onclick=()=>{card.classList.add("done");q.textContent="Yay! Date accepted. I knew you were smart 😍";msg.textContent="Prepare for hugs, kisses, and snacks ❤️";hearts();setInterval(hearts,2500)};
+  </script>
+</body>
+</html>
